@@ -76,3 +76,19 @@ export const login = async (req, res) => {
 
 
 
+export // logOut
+const LogOut=async(req,res)=>{
+    try {
+        res.clearCookie('jwt','',{
+            httpOnly:true,
+            sameSite:'strict',
+            secure:process.env.NODE_ENV !== 'development',
+            expires:new Date(0)
+        })
+        res.status(200).json({ message: 'User logged out successfully' })
+    } catch (error) {
+        console.log('Error during logout', error)
+        res.status(500).json({ message: 'Internal server error' })
+    }
+}
+
