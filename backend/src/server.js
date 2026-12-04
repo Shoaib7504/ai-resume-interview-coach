@@ -5,6 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { dbClose, dbConnect } from "./config/dbConnect.js";
 import authRouter from "./routes/authRoutes.js";
+import resumeRouter from './routes/resumeRouter.js' 
 
 const app = express()
 const port = process.env.PORT || 5000
@@ -23,6 +24,7 @@ dbConnect()
 
 //Routes
 app.use("/auth", authRouter);
+app.use("/resume", resumeRouter);
 
 app.get('/', (req, res) => {
     res.json({
