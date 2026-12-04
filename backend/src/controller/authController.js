@@ -58,7 +58,7 @@ export const login = async (req, res) => {
             return res.status(401).json({ message: 'Invalid password' })
         }
         // generate jwt token
-        const token = genrateToken(userExist.id,res)
+        const token = generateToken(userExist.id, res)
         //return response
         res.status(200).json({
             success: true,
@@ -77,18 +77,34 @@ export const login = async (req, res) => {
 
 
 export // logOut
-const LogOut=async(req,res)=>{
+    const LogOut = async (req, res) => {
+        try {
+            res.clearCookie('jwt', '', {
+                httpOnly: true,
+                sameSite: 'strict',
+                secure: process.env.NODE_ENV !== 'development',
+                expires: new Date(0)
+            })
+            res.status(200).json({ message: 'User logged out successfully' })
+        } catch (error) {
+            console.log('Error during logout', error)
+            res.status(500).json({ message: 'Internal server error' })
+        }
+    }
+
+
+export const getMe = async (req, res) => {
     try {
-        res.clearCookie('jwt','',{
-            httpOnly:true,
-            sameSite:'strict',
-            secure:process.env.NODE_ENV !== 'development',
-            expires:new Date(0)
-        })
-        res.status(200).json({ message: 'User logged out successfully' })
+        res.status(200).json({
+            success: true,
+            statusCode: 200,
+            user: req.user,
+        });
     } catch (error) {
-        console.log('Error during logout', error)
-        res.status(500).json({ message: 'Internal server error' })
+        console.log("Error getting user Profile", error);
+        res.status(500).json({ message: "Internal server error" });
+
     }
 }
+
 
