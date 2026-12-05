@@ -8,7 +8,7 @@ export interface Analysis{
     id:number;
     score:number;
     matchedSkills:string[];
-    missingSkill:string[];
+    missingSkills:string[];
     suggestions:string[];
-    createAt:string
+    createdAt:string
 }

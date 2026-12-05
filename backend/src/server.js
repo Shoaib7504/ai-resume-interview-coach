@@ -27,6 +27,10 @@ app.use("/auth", authRouter);
 app.use("/resume", resumeRouter);
 app.use("/interview",interviewRouter)
 
+
+app.use((err, req, res, next) => {
+  return res.status(400).json({ success: false, statusCode: 400, message: err.message, error: null });
+});
 app.get('/', (req, res) => {
     res.json({
         message: 'Hello World!',
