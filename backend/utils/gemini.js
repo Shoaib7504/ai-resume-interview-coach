@@ -23,3 +23,20 @@ ${jobDescription}`;
     const result = await model.generateContent(prompt);
     return JSON.parse(result.response.text());
 }
+
+
+export async function generateInterviewQuestions(resumeText, jobDescription) {
+  const prompt = `You are an expert technical interviewer.
+Based on the resume and job description, generate interview questions and reply with ONLY this JSON:
+{ "questions": [ { "question": string, "keyPoints": string[] } ] }
+Rules: 8-10 questions. Mix two kinds: (1) questions probing the experience and projects claimed in the resume, (2) questions targeting skills the job description requires that the resume lacks or shows weakly. keyPoints = 2-3 short bullet points a strong answer must cover.
+
+RESUME:
+${resumeText}
+
+JOB DESCRIPTION:
+${jobDescription}`;
+
+  const result = await model.generateContent(prompt);
+  return JSON.parse(result.response.text());
+}
