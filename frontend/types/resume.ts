@@ -1,6 +1,6 @@
 export interface AnalyzeData{
     resumeText:string;
-    jobDecription:string;
+    jobDescription:string;
 
 }
 
