@@ -8,7 +8,7 @@ const ITEMS = [
   { href: "/dashboard", label: "Home", icon: LayoutDashboard },
   { href: "/analyze", label: "Analyze", icon: ScanSearch },
   { href: "/interview", label: "Interview", icon: MessagesSquare },
-  { href: "/analyze", label: "History", icon: History },
+  { href: "/history", label: "History", icon: History },
 ];
 
 export default function MobileNav() {

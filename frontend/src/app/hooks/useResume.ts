@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Analysis } from "../../../types/resume";
-import { analyzePdf, analyzeResume, fetchHistory } from "../lib/api/resume";
+import { analyzePdf, analyzeResume, deleteAnalysis, fetchHistory } from "../lib/api/resume";
 
 export function useAnalyze(){
     const queryClient=useQueryClient();
@@ -23,6 +23,14 @@ export function useAnalyzePdf() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: analyzePdf,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["history"] }),
+  });
+}
+
+export function useDeleteAnalysis() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteAnalysis,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["history"] }),
   });
 }

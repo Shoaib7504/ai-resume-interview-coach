@@ -74,3 +74,21 @@ export const analyzePdf = async (req, res) => {
     await parser.destroy();
   }
 };
+
+export const deleteHistory = async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ success: false, statusCode: 400, message: "Invalid analysis ID", error: null });
+  }
+  try {
+    const deleted = await prisma.analysis.deleteMany({
+      where: { id, userId: req.user.id },
+    });
+    if (deleted.count === 0) {
+      return res.status(404).json({ success: false, statusCode: 404, message: "Analysis not found", error: null });
+    }
+    return res.status(200).json({ success: true, statusCode: 200, message: "Analysis deleted", error: null });
+  } catch (err) {
+    return res.status(500).json({ success: false, statusCode: 500, message: "Failed to delete analysis", error: err.message });
+  }
+};

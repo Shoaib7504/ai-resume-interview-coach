@@ -4,14 +4,6 @@ export interface AnalyzeData{
 
 }
 
-export interface Analysis{
-    id:number;
-    score:number;
-    matchedSkills:string[];
-    missingSkills:string[];
-    suggestions:string[];
-    createdAt:string
-}
 export interface Analysis {
     id: number;
     jobDescription: string;

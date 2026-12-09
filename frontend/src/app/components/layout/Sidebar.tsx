@@ -55,7 +55,7 @@ export default function Sidebar() {
             {label}
           </Link>
         ))}
-        <Link href="/analyze" className={itemClass("/analyze")}>
+        <Link href="/history" className={itemClass("/history")}>
           <History size={19} strokeWidth={2} />
           History
           {!!history?.length && (
