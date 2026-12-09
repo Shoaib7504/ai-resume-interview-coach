@@ -6,6 +6,7 @@ import type { AxiosError } from "axios";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { useRegister } from "../hooks/useAuth";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -55,6 +56,12 @@ export default function RegisterPage() {
             Register
           </Button>
         </form>
+        <div className="my-4 flex items-center gap-3">
+          <span className="h-px flex-1 bg-gray-200" />
+          <span className="text-xs text-gray-500">or continue with</span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+        <GoogleLoginButton />
         <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
           Already have an account?{" "}
           <Link href="/login" className="underline">

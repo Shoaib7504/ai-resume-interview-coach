@@ -1,6 +1,7 @@
 import { prisma } from "../config/dbConnect.js";
 import bcrypt from "bcrypt"
 import generateToken from "../utils/generateToken.js"
+import { verifyGoogleToken } from "../utils/googleAuth.js";
 export const register = async (req, res) => {
     try {
         const { name, email, password } = req.body
@@ -50,6 +51,11 @@ export const login = async (req, res) => {
         const userExist = await prisma.user.findUnique({ where: { email: email } })
         if (!userExist) {
             return res.status(404).json({ message: 'User not found' })
+        }
+
+        // Google accounts have no password — stop here with a friendly message
+        if (!userExist.password) {
+            return res.status(400).json({ message: 'This account uses Google sign-in. Please continue with Google.' })
         }
 
         //compare password
@@ -106,4 +112,40 @@ export const getMe = async (req, res) => {
     }
 }
 
+export const googleAuth = async (req, res) => {
+    try {
+        const { credential } = req.body
+        if (!credential) {
+            return res.status(400).json({ message: 'Missing Google credential' })
+        }
 
+        const { sub, email, name, picture } = await verifyGoogleToken(credential)
+
+        let user = await prisma.user.findUnique({ where: { email: email } })
+
+        if (!user) {
+            user = await prisma.user.create({
+                data: { name, email, password: null, googleId: sub, avatar: picture }
+            })
+        } else if (!user.googleId) {
+            user = await prisma.user.update({
+                where: { email: email },
+                data: { googleId: sub, avatar: user.avatar ?? picture }
+            })
+        }
+
+        const token = generateToken(user.id, res)
+        const { password: _pw, ...safeUser } = user
+
+        res.status(200).json({
+            success: true,
+            statusCode: 200,
+            message: 'Google sign-in successful',
+            user: safeUser,
+            token
+        })
+    } catch (error) {
+        console.log("Error during Google sign-in", error)
+        res.status(401).json({ message: 'Google sign-in failed' })
+    }
+}
