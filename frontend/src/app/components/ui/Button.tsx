@@ -14,7 +14,7 @@ export default function Button({
   return (
     <button
       disabled={isLoading || disabled}
-      className={`inline-flex items-center justify-center rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 ${className}`}
+      className={`inline-flex touch-manipulation items-center justify-center rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     >
       {isLoading ? "Loading..." : children}

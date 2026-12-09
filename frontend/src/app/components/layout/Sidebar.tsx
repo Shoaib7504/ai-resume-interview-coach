@@ -43,9 +43,9 @@ export default function Sidebar() {
     <aside className="sticky top-6 hidden h-[calc(100vh-3rem)] w-60 shrink-0 flex-col rounded-3xl border border-line bg-white p-5 md:flex">
       <div className="flex items-center gap-2.5 px-1">
         <Logo size={34} />
-        <span className="text-[17px] font-bold tracking-tight text-ink">
+        <Link href="/" className="text-[17px] font-bold tracking-tight text-ink">
           ResumeCoach
-        </span>
+        </Link>
       </div>
 
       <nav className="mt-8 flex flex-col gap-1">
