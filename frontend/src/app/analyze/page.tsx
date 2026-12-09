@@ -8,7 +8,7 @@ import AppShell from "../components/layout/AppShell";
 import Textarea from "../components/ui/Textarea";
 import Button from "../components/ui/Button";
 import AnalysisResult from "../components/ui/AnalysisResult";
-import { useAnalyze, useAnalyzePdf, useHistory } from "../hooks/useResume";
+import { useAnalyze, useAnalyzeFile, useHistory } from "../hooks/useResume";
 import AnalyzeProgress from "../components/ui/AnalyzeProgress";
 
 export default function AnalyzePage() {
@@ -17,7 +17,7 @@ export default function AnalyzePage() {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
 
   const { mutate, isPending, error, data } = useAnalyze();
-  const { mutate: mutatePdf, isPending: pdfPending, error: pdfError, data: pdfData } = useAnalyzePdf();
+  const { mutate: mutatePdf, isPending: pdfPending, error: pdfError, data: pdfData } = useAnalyzeFile();
   const { data: history } = useHistory();
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -62,26 +62,26 @@ export default function AnalyzePage() {
                 >
                   <Upload size={18} className="shrink-0 text-warm-gray" />
                   <span className="truncate">
-                    {resumeFile ? resumeFile.name : "Upload Resume (PDF)"}
+                    {resumeFile ? resumeFile.name : "Upload Resume (PDF or DOCX)"}
                   </span>
                 </label>
                 <input
                   id="resume-file"
                   type="file"
-                  accept=".pdf"
+                  accept=".pdf,.docx"
                   className="sr-only"
                   aria-describedby="resume-file-help"
                   onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
                 />
                 <p id="resume-file-help" className="mt-2 text-xs leading-relaxed text-warm-gray">
-                  Choose a PDF or paste your resume text below — the PDF wins if both are given.
+                  Choose a PDF or DOCX, or paste your resume text below — the file wins if both are given.
                 </p>
               </div>
               <Textarea label="Your Resume" value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)} />
             </div>
-            <Textarea label="Job Description" value={jobDescription}
-              onChange={(e) => setJobDescription(e.target.value)} required />
+            <Textarea label="Job Description (optional)" value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)} />
           </div>
 
           {activeError && (

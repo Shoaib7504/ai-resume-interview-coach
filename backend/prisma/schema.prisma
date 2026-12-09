@@ -24,7 +24,7 @@ model Analysis {
   userId         Int
   user           User     @relation(fields: [userId], references: [id])
   resumeText     String
-  jobDescription String
+  jobDescription String?
   score          Int
   matchedSkills  String[]
   missingSkills  String[]

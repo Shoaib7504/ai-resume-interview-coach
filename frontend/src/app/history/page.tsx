@@ -21,11 +21,12 @@ export default function HistoryPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("all");
 
-  const analyses = history ?? [];
+  const analyses = useMemo(() => history ?? [], [history]);
 
   const visible = useMemo(() => {
     return analyses.filter((a) => {
-      const matchesQuery = a.jobDescription
+      const label = a.jobDescription ?? "General review — no job description";
+      const matchesQuery = label
         .toLowerCase()
         .includes(query.trim().toLowerCase());
       const matchesFilter =
@@ -39,7 +40,7 @@ export default function HistoryPage() {
       <header>
         <h1 className="text-3xl font-extrabold tracking-tight text-ink">History</h1>
         <p className="mt-1.5 text-[15px] text-warm-gray">
-          Every resume you've analyzed — watch the score climb over time.
+          Every resume you&apos;ve analyzed — watch the score climb over time.
         </p>
       </header>
 
@@ -107,7 +108,7 @@ export default function HistoryPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-ink">
-                    {a.jobDescription.slice(0, 80)}
+                    {a.jobDescription ? a.jobDescription.slice(0, 80) : "General review — no job description"}
                   </span>
                   <span className="block text-xs text-warm-gray">
                     {new Date(a.createdAt).toLocaleDateString()} · {a.matchedSkills.length} matched · {a.missingSkills.length} missing
