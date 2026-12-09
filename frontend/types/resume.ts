@@ -12,3 +12,12 @@ export interface Analysis{
     suggestions:string[];
     createdAt:string
 }
+export interface Analysis {
+    id: number;
+    jobDescription: string;
+    score: number;
+    matchedSkills: string[];
+    missingSkills: string[];
+    suggestions: string[];
+    createdAt: string
+}

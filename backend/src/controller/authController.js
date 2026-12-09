@@ -2,6 +2,7 @@ import { prisma } from "../config/dbConnect.js";
 import bcrypt from "bcrypt"
 import generateToken from "../utils/generateToken.js"
 import { verifyGoogleToken } from "../utils/googleAuth.js";
+import { updateProfileSchema } from "../Validators/profileValidator.js";
 export const register = async (req, res) => {
     try {
         const { name, email, password } = req.body
@@ -147,5 +148,28 @@ export const googleAuth = async (req, res) => {
     } catch (error) {
         console.log("Error during Google sign-in", error)
         res.status(401).json({ message: 'Google sign-in failed' })
+    }
+}
+
+export const updateMe = async (req, res) => {
+    try {
+        const parsed = updateProfileSchema.safeParse(req.body)
+        if (!parsed.success) {
+            return res.status(400).json({ message: parsed.error.issues[0].message })
+        }
+        const user = await prisma.user.update({
+            where: { id: req.user.id },
+            data: parsed.data
+        })
+        const { password: _pw, ...safeUser } = user
+        res.status(200).json({
+            success: true,
+            statusCode: 200,
+            message: 'Profile updated successfully',
+            user: safeUser
+        })
+    } catch (error) {
+        console.log("Error updating profile", error)
+        res.status(500).json({ message: 'Internal server error' })
     }
 }

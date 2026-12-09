@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { fetchMe, loginUser, logoutUser, registerUser } from "../lib/api/auth";
-import { googleLogin } from "../lib/api/auth.api";
+import { googleLogin, updateProfile } from "../lib/api/auth.api";
 
 export function useRegister() {
     const router = useRouter();
@@ -55,6 +55,16 @@ export function useGoogleLogin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["me"] });
       router.push("/dashboard");
+    },
+  });
+}
+
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { name?: string; targetRole?: string }) => updateProfile(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["me"] });
     },
   });
 }

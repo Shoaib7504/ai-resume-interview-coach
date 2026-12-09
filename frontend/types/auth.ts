@@ -1,11 +1,3 @@
-export interface User {
-    id: number;
-    name: string;
-    email: string;
-    createdAt: string;
-    updatedAt: string;
-}
-
 export interface RegisterData {
     name: string;
     email: string;
@@ -15,4 +7,14 @@ export interface RegisterData {
 export interface LoginData {
     email: string;
     password: string;
+}
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    avatar?: string | null;
+    googleId?: string | null;
+    targetRole?: string | null;
+    createdAt: string;
+    updatedAt: string;
 }
