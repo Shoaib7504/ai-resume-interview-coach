@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { AxiosError } from "axios";
+import AppShell from "../components/layout/AppShell";
 import Textarea from "../components/ui/Textarea";
 import Button from "../components/ui/Button";
 import AnalysisResult from "../components/ui/AnalysisResult";
@@ -32,8 +33,9 @@ export default function AnalyzePage() {
   const activeError = error || pdfError;
 
   return (
-    <div>
-      <h1>Resume Analysis</h1>
+    <AppShell>
+      <div className="rounded-2xl border border-line bg-white p-6">
+        <h1 className="mb-4 text-2xl font-bold text-ink">Resume Analysis</h1>
       <form onSubmit={handleSubmit}>
         <div>
           <label>Upload Resume (PDF)</label>
@@ -61,6 +63,7 @@ export default function AnalyzePage() {
           <p>Score: {item.score} — {new Date(item.createdAt).toLocaleString()}</p>
         </div>
       ))}
-    </div>
+      </div>
+    </AppShell>
   );
 }

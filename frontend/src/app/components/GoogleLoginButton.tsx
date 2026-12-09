@@ -3,9 +3,24 @@
 import { useEffect, useRef } from "react";
 import { useGoogleLogin } from "../hooks/useAuth";
 
+interface GoogleAccountsId {
+  initialize: (config: {
+    client_id: string | undefined;
+    callback: (res: { credential: string }) => void;
+  }) => void;
+  renderButton: (
+    parent: HTMLElement,
+    options: { theme: string; size: string; width: number; text: string }
+  ) => void;
+}
+
 declare global {
   interface Window {
-    google?: any;
+    google?: {
+      accounts: {
+        id: GoogleAccountsId;
+      };
+    };
   }
 }
 

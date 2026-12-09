@@ -1,69 +1,140 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, LayoutDashboard, MessagesSquare, ScanSearch } from "lucide-react";
+import Logo from "./components/ui/Logo";
+import { useCurrentUser } from "./hooks/useAuth";
+
+const FEATURES = [
+  {
+    href: "/analyze",
+    title: "Resume Analysis",
+    description:
+      "Compare your resume or PDF against any job description for an instant match score, skill gaps, and actionable suggestions.",
+    icon: ScanSearch,
+  },
+  {
+    href: "/interview",
+    title: "Interview Practice",
+    description:
+      "Generate tailored technical and behavioral interview questions with key talking points based on your resume and target role.",
+    icon: MessagesSquare,
+  },
+  {
+    href: "/dashboard",
+    title: "Personal Dashboard",
+    description:
+      "Manage your account, jump straight into AI tools, and keep your interview prep organized in one place.",
+    icon: LayoutDashboard,
+  },
+];
 
 export default function Home() {
+  const { data: user } = useCurrentUser();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="mx-auto flex min-h-screen w-full max-w-[1200px] flex-col p-4 sm:p-6">
+      <div className="flex flex-1 flex-col rounded-[28px] border border-line bg-cream p-6 sm:p-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo size={34} />
+            <span className="text-[18px] font-bold tracking-tight text-ink">
+              ResumeCoach
+            </span>
+          </Link>
+
+          <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <Link
+              href="/analyze"
+              className="rounded-xl px-3 py-2 text-sm font-medium text-warm-gray transition-colors hover:bg-[#F6EFE6] hover:text-ink"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Analyze
+            </Link>
+            <Link
+              href="/interview"
+              className="rounded-xl px-3 py-2 text-sm font-medium text-warm-gray transition-colors hover:bg-[#F6EFE6] hover:text-ink"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              Interview
+            </Link>
+            {user ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+              >
+                Dashboard
+                <ArrowRight size={16} />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:bg-[#F6EFE6]"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+                >
+                  Get started
+                  <ArrowRight size={16} />
+                </Link>
+              </>
+            )}
+          </nav>
+        </header>
+
+        <main className="my-auto flex flex-col gap-12 py-12">
+          <section className="max-w-2xl">
+            <span className="inline-block rounded-full bg-[#F6EFE6] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-warm-gray">
+              AI Resume &amp; Interview Coach
+            </span>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+              Land your next role with sharper resumes and focused prep.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
+              Upload your resume or paste it alongside a job description to uncover skill gaps,
+              improve your match score, and practice role-specific interview questions.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={user ? "/analyze" : "/register"}
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                {user ? "Analyze a Resume" : "Create Free Account"}
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href={user ? "/dashboard" : "/login"}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-[#F6EFE6]"
+              >
+                {user ? "Open Dashboard" : "Sign In"}
+              </Link>
+            </div>
+          </section>
+
+          <section className="grid gap-4 md:grid-cols-3">
+            {FEATURES.map(({ href, title, description, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition hover:border-warm-gray/40 hover:shadow-sm"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F6EFE6] text-ink">
+                  <Icon size={20} />
+                </span>
+                <h2 className="mt-4 text-lg font-bold text-ink">{title}</h2>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-warm-gray">
+                  {description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink group-hover:underline">
+                  Open <ArrowRight size={15} />
+                </span>
+              </Link>
+            ))}
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

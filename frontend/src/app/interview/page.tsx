@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { AxiosError } from "axios";
+import AppShell from "../components/layout/AppShell";
 import { useGenerateQuestions } from "../hooks/useInterview";
 import Textarea from "../components/ui/Textarea";
 import Button from "../components/ui/Button";
@@ -19,8 +20,9 @@ export default function InterviewPage() {
   };
 
   return (
-    <div>
-      <h1>Interview Questions</h1>
+    <AppShell>
+      <div className="rounded-2xl border border-line bg-white p-6">
+        <h1 className="mb-4 text-2xl font-bold text-ink">Interview Questions</h1>
 
       <form onSubmit={handleSubmit}>
         <Textarea
@@ -46,6 +48,7 @@ export default function InterviewPage() {
       </form>
 
       {data && <QuestionList questions={data.data.questions} />}        {/* ← data here, renders on success */}
-    </div>
+      </div>
+    </AppShell>
   );
 }
