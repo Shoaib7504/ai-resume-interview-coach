@@ -25,13 +25,13 @@ export default function ScoreRing({
   return (
     <div className="relative" style={{ width: size, height: size }} role="img" aria-label={`${label}: ${score} out of 100`}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#EFE9E1" strokeWidth="10" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E2E8F0" strokeWidth="10" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#F49A13"
+          stroke={score >= 75 ? "#16A34A" : "#2563EB"}
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={c}

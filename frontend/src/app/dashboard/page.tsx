@@ -133,10 +133,10 @@ export default function DashboardPage() {
               {analyses.slice(0, 5).map((a) => (
                 <li key={a.id}>
                   <Link
-                    href="/analyze"
+                    href={`/history/${a.id}`}
                     className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4 transition hover:bg-cream"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F6EFE6] text-base font-extrabold text-ink">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E9EEF5] text-base font-extrabold text-navy">
                       {a.score}
                     </span>
                     <span className="min-w-0 flex-1">

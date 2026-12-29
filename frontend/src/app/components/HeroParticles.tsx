@@ -34,10 +34,10 @@ export default function HeroParticles() {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const mat = new THREE.PointsMaterial({
-        color: 0xf0915c,
+        color: 0x2563eb,
         size: 0.09,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.4,
         depthWrite: false,
       });
       const points = new THREE.Points(geo, mat);

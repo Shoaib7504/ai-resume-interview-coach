@@ -7,7 +7,7 @@ import { Upload } from "lucide-react";
 import AppShell from "../components/layout/AppShell";
 import Textarea from "../components/ui/Textarea";
 import Button from "../components/ui/Button";
-import AnalysisResult from "../components/ui/AnalysisResult";
+import AnalysisDetail from "../components/ui/AnalysisDetail";
 import { useAnalyze, useAnalyzeFile, useHistory } from "../hooks/useResume";
 import AnalyzeProgress from "../components/ui/AnalyzeProgress";
 
@@ -58,7 +58,7 @@ export default function AnalyzePage() {
               <div>
                 <label
                   htmlFor="resume-file"
-                  className="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-[#E3D5C2] bg-cream px-4 py-3.5 text-sm font-semibold text-ink transition hover:bg-[#F6EFE6]"
+                  className="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-[#CBD5E1] bg-cream px-4 py-3.5 text-sm font-semibold text-ink transition hover:bg-[#E9EEF5]"
                 >
                   <Upload size={18} className="shrink-0 text-warm-gray" />
                   <span className="truncate">
@@ -98,7 +98,7 @@ export default function AnalyzePage() {
 
       {pending && <AnalyzeProgress />}
 
-      {result && <AnalysisResult analysis={result} />}
+      {result && <AnalysisDetail analysis={result} />}
 
       {!!history?.length && (
         <section className="mt-8">
@@ -110,16 +110,21 @@ export default function AnalyzePage() {
           </div>
           <ul className="mt-3 flex flex-col gap-2.5">
             {history.slice(0, 3).map((item) => (
-              <li
-                key={item.id}
-                className="flex items-center gap-4 rounded-3xl border border-line bg-white px-4 py-3"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6EFE6] text-sm font-extrabold text-ink">
-                  {item.score}
-                </span>
-                <span className="text-sm text-warm-gray">
-                  {new Date(item.createdAt).toLocaleString()}
-                </span>
+              <li key={item.id}>
+                <Link
+                  href={`/history/${item.id}`}
+                  className="flex items-center gap-4 rounded-3xl border border-line bg-white px-4 py-3 transition hover:bg-cream"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6EFE6] text-sm font-extrabold text-ink">
+                    {item.score}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                    {item.jobDescription ? item.jobDescription.slice(0, 70) : "General review — no job description"}
+                  </span>
+                  <span className="text-xs text-warm-gray">
+                    {new Date(item.createdAt).toLocaleDateString()}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

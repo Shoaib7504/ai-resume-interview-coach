@@ -103,7 +103,7 @@ export default function HistoryPage() {
                 key={a.id}
                 className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F6EFE6] text-base font-extrabold text-ink">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E9EEF5] text-base font-extrabold text-navy">
                   {a.score}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -115,9 +115,9 @@ export default function HistoryPage() {
                   </span>
                 </span>
                 <Link
-                  href="/analyze"
-                  aria-label="Open in analyzer"
-                  className="rounded-full p-2 text-warm-gray transition hover:bg-[#F6EFE6] hover:text-ink"
+                  href={`/history/${a.id}`}
+                  aria-label="View analysis detail"
+                  className="rounded-full p-2 text-warm-gray transition hover:bg-[#E9EEF5] hover:text-ink"
                 >
                   <ArrowRight size={17} />
                 </Link>

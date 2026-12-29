@@ -20,7 +20,7 @@ export default function MobileNav() {
           key={label}
           href={href}
           className={`flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] font-medium ${
-            pathname === href ? "bg-[#F6EFE6] text-ink" : "text-warm-gray"
+            pathname === href ? "bg-[#E9EEF5] text-ink" : "text-warm-gray"
           }`}
         >
           <Icon size={19} />

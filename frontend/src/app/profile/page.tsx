@@ -30,13 +30,13 @@ export default function ProfilePage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={user.avatar} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
                     ) : (
-                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F6EFE6] text-xl font-bold text-ink">
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E9EEF5] text-xl font-bold text-navy">
                             {user.name.charAt(0).toUpperCase()}
                         </span>
                     )}
                     <div>
                         <p className="text-lg font-bold text-ink">{user.name}</p>
-                        <span className="mt-0.5 inline-block rounded-full bg-[#F6EFE6] px-2.5 py-0.5 text-xs font-semibold text-warm-gray">
+                        <span className="mt-0.5 inline-block rounded-full bg-[#E9EEF5] px-2.5 py-0.5 text-xs font-semibold text-warm-gray">
                             {user.googleId ? "Google account" : "Email account"}
                         </span>
                     </div>

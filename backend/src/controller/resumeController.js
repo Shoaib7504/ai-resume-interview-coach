@@ -1,8 +1,28 @@
-import { analyzeResume } from "../../utils/gemini.js";
+import { analyzeResumeDeep } from "../../utils/gemini.js";
 import { prisma } from "../config/dbConnect.js";
 import mammoth from "mammoth";
 import { PDFParse } from "pdf-parse";
 import { analyzeSchema } from "../Validators/resumeValidator.js";
+
+async function saveDeepAnalysis({ userId, resumeText, jobDescription, deep }) {
+    return prisma.analysis.create({
+        data: {
+            userId,
+            resumeText,
+            jobDescription: jobDescription || null,
+            score: Math.round(deep.scores.overall),
+            matchedSkills: deep.matchedSkills,
+            missingSkills: deep.missingSkills,
+            suggestions: deep.suggestions,
+            profile: deep.profile,
+            scores: deep.scores,
+            strengths: deep.strengths,
+            weaknesses: deep.weaknesses,
+            interviewPrep: deep.interviewPrep,
+        },
+    });
+}
+
 export const analyze = async (req, res) => {
     const parsed = analyzeSchema.safeParse(req.body || {});
     if (!parsed.success) {
@@ -15,18 +35,12 @@ export const analyze = async (req, res) => {
     }
     const { resumeText, jobDescription } = parsed.data;
     try {
-        const analysis = await analyzeResume(resumeText, jobDescription);
-
-        const saved = await prisma.analysis.create({
-            data: {
-                userId: req.user.id,
-                resumeText,
-                jobDescription: jobDescription || null,
-                score: analysis.score,
-                matchedSkills: analysis.matchedSkills,
-                missingSkills: analysis.missingSkills,
-                suggestions: analysis.suggestions,
-            },
+        const deep = await analyzeResumeDeep(resumeText, jobDescription);
+        const saved = await saveDeepAnalysis({
+            userId: req.user.id,
+            resumeText,
+            jobDescription,
+            deep,
         });
 
         return res.status(200).json({ success: true, statusCode: 200, message: "Analysis complete", analysis: saved, error: null });
@@ -70,23 +84,36 @@ export const analyzeFile = async (req, res) => {
     if (!resumeText || resumeText.trim().length < 30)
       return res.status(400).json({ success: false, statusCode: 400, message: "Could not extract text from this file", error: null });
 
-    const analysis = await analyzeResume(resumeText, cleanJd);
-    const saved = await prisma.analysis.create({
-      data: {
-        userId: req.user.id,
-        resumeText,
-        jobDescription: cleanJd,
-        score: analysis.score,
-        matchedSkills: analysis.matchedSkills,
-        missingSkills: analysis.missingSkills,
-        suggestions: analysis.suggestions,
-      },
+    const deep = await analyzeResumeDeep(resumeText, cleanJd);
+    const saved = await saveDeepAnalysis({
+      userId: req.user.id,
+      resumeText,
+      jobDescription: cleanJd,
+      deep,
     });
     return res.status(200).json({ success: true, statusCode: 200, message: "Analysis complete", analysis: saved, error: null });
   } catch (err) {
     return res.status(500).json({ success: false, statusCode: 500, message: "File analysis failed", error: err.message });
   } finally {
     if (parser) await parser.destroy();
+  }
+};
+
+export const getHistoryById = async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ success: false, statusCode: 400, message: "Invalid analysis ID", error: null });
+  }
+  try {
+    const analysis = await prisma.analysis.findFirst({
+      where: { id, userId: req.user.id },
+    });
+    if (!analysis) {
+      return res.status(404).json({ success: false, statusCode: 404, message: "Analysis not found", error: null });
+    }
+    return res.status(200).json({ success: true, statusCode: 200, message: "Analysis fetched", analysis, error: null });
+  } catch (err) {
+    return res.status(500).json({ success: false, statusCode: 500, message: "Failed to fetch analysis", error: err.message });
   }
 };
 

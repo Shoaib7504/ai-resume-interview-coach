@@ -29,6 +29,11 @@ model Analysis {
   matchedSkills  String[]
   missingSkills  String[]
   suggestions    String[]
+  profile        Json?
+  scores         Json?
+  strengths      Json?
+  weaknesses     Json?
+  interviewPrep  Json?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }

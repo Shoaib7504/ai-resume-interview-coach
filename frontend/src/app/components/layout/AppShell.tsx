@@ -2,8 +2,10 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Sidebar from "./Sidebar";
 import Logo from "../ui/Logo";
+import ProfileMenu from "../ui/ProfileMenu";
 import { useCurrentUser } from "../../hooks/useAuth";
 import MobileNav from "./MobileNav";
 
@@ -36,6 +38,30 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <div className="flex items-start gap-5 rounded-[28px] border border-line bg-cream p-4 sm:p-5">
         <Sidebar />
         <main id="main" className="min-w-0 flex-1">
+          <div className="relative z-30 mb-5 flex items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-2.5">
+            <Link href="/" className="flex items-center gap-2 text-sm font-bold text-ink md:hidden">
+              <Logo size={24} />
+              ResumeCoach
+            </Link>
+            <div className="hidden items-center gap-1.5 text-xs font-medium text-warm-gray md:flex">
+              <Link href="/" className="rounded-full px-2.5 py-1 transition hover:bg-[#E9EEF5] hover:text-ink">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/dashboard" className="rounded-full px-2.5 py-1 transition hover:bg-[#E9EEF5] hover:text-ink">
+                Dashboard
+              </Link>
+              <span>/</span>
+              <Link href="/analyze" className="rounded-full px-2.5 py-1 transition hover:bg-[#E9EEF5] hover:text-ink">
+                Analyze
+              </Link>
+              <span>/</span>
+              <Link href="/interview" className="rounded-full px-2.5 py-1 transition hover:bg-[#E9EEF5] hover:text-ink">
+                Interview
+              </Link>
+            </div>
+            <ProfileMenu user={user} />
+          </div>
           {children}
         </main>
       </div>

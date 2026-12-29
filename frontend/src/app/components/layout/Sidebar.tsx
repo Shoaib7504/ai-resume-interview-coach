@@ -35,8 +35,8 @@ export default function Sidebar() {
   const itemClass = (href: string) =>
     `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
       pathname === href
-        ? "bg-[#F6EFE6] text-ink"
-        : "text-warm-gray hover:bg-[#F6EFE6]/60 hover:text-ink"
+        ? "bg-[#E9EEF5] text-ink"
+        : "text-warm-gray hover:bg-[#E9EEF5]/70 hover:text-ink"
     }`;
 
   return (
@@ -59,7 +59,7 @@ export default function Sidebar() {
           <History size={19} strokeWidth={2} />
           History
           {!!history?.length && (
-            <span className="ml-auto rounded-full bg-[#F6EFE6] px-2 py-0.5 text-xs font-semibold text-warm-gray">
+            <span className="ml-auto rounded-full bg-[#E9EEF5] px-2 py-0.5 text-xs font-semibold text-navy">
               {history.length}
             </span>
           )}
@@ -80,7 +80,7 @@ export default function Sidebar() {
 
       <div className="mt-auto flex items-center gap-3 rounded-2xl border border-line p-3">
         <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6EFE6] text-sm font-bold text-ink">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9EEF5] text-sm font-bold text-navy">
             {user?.name?.charAt(0)?.toUpperCase() ?? "?"}
           </span>
           <span className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ export default function Sidebar() {
           onClick={() => logout()}
           disabled={isPending}
           aria-label="Log out"
-          className="rounded-lg p-1.5 text-warm-gray transition-colors hover:bg-[#F6EFE6] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="rounded-lg p-1.5 text-warm-gray transition-colors hover:bg-[#E9EEF5] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           <LogOut size={18} />
         </button>

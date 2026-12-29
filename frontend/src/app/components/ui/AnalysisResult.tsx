@@ -34,7 +34,7 @@ export default function AnalysisResult({ analysis }: { analysis: Analysis }) {
             {analysis.matchedSkills.map((s) => (
               <span
                 key={s}
-                className="rounded-full bg-[#F6EFE6] px-3 py-1 text-xs font-semibold text-ink"
+                className="rounded-full bg-[#E9EEF5] px-3 py-1 text-xs font-semibold text-ink"
               >
                 {s}
               </span>
@@ -56,7 +56,7 @@ export default function AnalysisResult({ analysis }: { analysis: Analysis }) {
             {analysis.missingSkills.map((s) => (
               <span
                 key={s}
-                className="rounded-full border border-dashed border-[#E3D5C2] px-3 py-1 text-xs font-semibold text-warm-gray"
+                className="rounded-full border border-dashed border-[#CBD5E1] px-3 py-1 text-xs font-semibold text-warm-gray"
               >
                 {s}
               </span>
